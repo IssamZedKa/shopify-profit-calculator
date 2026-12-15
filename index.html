@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopify Profit Calculator — True Profit per Order | ZedKa Automation</title>
+<meta name="description" content="Calculate true Shopify profit per order: product cost, Shopify and payment fees, ads, shipping, returns, COD fees and break-even ROAS. Free tool by Issam — ZedKa Automation.">
+<meta property="og:title" content="Shopify Profit Calculator — True Profit per Order">
+<meta property="og:description" content="Fees, ads, shipping, returns and COD included. Know your real profit and break-even ROAS before you scale.">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#07120d;--panel:#0c1d15;--panel2:#10261b;--line:#1d3d2c;--green:#22c55e;--green2:#4ade80;--gold:#d4af37;--text:#e8f5ee;--muted:#9db8a9;--red:#f87171;--amber:#fbbf24}
+html{overflow-x:hidden}
+body{background:radial-gradient(1000px 500px at 80% -10%,#14532d55,transparent),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px;width:100%}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{font-weight:800;font-size:1.15rem}.logo span{color:var(--green)}
+.badge{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:.8rem}
+.hero{padding:26px 0 8px;max-width:760px}
+.hero h1{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.12;letter-spacing:-.02em}
+.hero h1 em{color:var(--green2);font-style:normal}
+.hero p{color:var(--muted);margin-top:12px;font-size:1.02rem}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:26px;align-items:start}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0;box-shadow:0 18px 40px #00000055}
+.card h2{font-size:1rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:5px;font-weight:600;letter-spacing:.02em}
+input,select{width:100%;min-width:0;background:#08170f;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font-size:.95rem;outline:none;appearance:none;-webkit-appearance:none}
+input:focus,select:focus{border-color:var(--green)}
+.hint{font-size:.72rem;color:#6f8a7a;margin-top:4px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.preset{background:#08170f;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:.8rem;cursor:pointer}
+.preset.active,.preset:hover{border-color:var(--green);color:var(--green2)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:#08170f;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.kpi .k{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font-size:1.45rem;font-weight:800;margin-top:4px;word-break:break-word}
+.kpi.big{grid-column:1/-1;background:linear-gradient(135deg,#14532d,#0c1d15);border-color:#22c55e66}
+.kpi.big .v{font-size:2.1rem;color:var(--green2)}
+.pos{color:var(--green2)}.neg{color:var(--red)}.warn{color:var(--amber)}
+.verdict{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:.9rem;border:1px solid var(--line);background:#08170f}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td{padding:8px 4px;border-bottom:1px solid #16301f;word-break:break-word}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:800;border-top:2px solid var(--line);border-bottom:none}
+.bar-row{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr) minmax(0,76px);gap:10px;align-items:center;font-size:.8rem;margin:7px 0}
+.bar-track{background:#08170f;border-radius:999px;height:12px;overflow:hidden;min-width:0}
+.bar-fill{height:100%;border-radius:999px;transition:width .35s}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+canvas{width:100%;max-width:100%;height:auto;display:block}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button.btn{background:var(--green);color:#04150a;border:none;border-radius:12px;padding:12px 20px;font-weight:700;font-size:.92rem;cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--green2);border:1px solid var(--green)}
+button.btn:active{transform:scale(.98)}
+.scenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.scen{background:#08170f;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.scen h3{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.scen .v{font-size:1.2rem;font-weight:800}
+.scen p{font-size:.78rem;color:var(--muted);margin-top:4px}
+footer{margin-top:34px;color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--green2);text-decoration:none}
+.mt{margin-top:18px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.fields{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.scenarios{grid-template-columns:minmax(0,1fr)}.bar-row{grid-template-columns:minmax(0,84px) minmax(0,1fr) minmax(0,64px)}.wrap{padding:14px 12px 44px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">Issam<span>.</span> ZedKa Automation</div>
+  <div class="badge">Shopify &amp; E-commerce Tools</div>
+</header>
+
+<section class="hero">
+  <h1>Shopify Profit Calculator:<br>know your <em>true profit</em> per order.</h1>
+  <p>Most stores look profitable until fees, ads, shipping, returns and COD charges are counted. Enter your real numbers — this tool shows profit per order, margin, break-even ROAS and how many orders you need to cover your monthly costs.</p>
+</section>
+
+<div class="grid">
+  <!-- INPUTS -->
+  <div>
+    <div class="card">
+      <h2>1 · Product &amp; price</h2>
+      <div class="presets" id="presets">
+        <button class="preset active" data-preset="cod">COD store (Morocco)</button>
+        <button class="preset" data-preset="dropship">Dropshipping (US/EU)</button>
+        <button class="preset" data-preset="jewellery">Jewellery store</button>
+        <button class="preset" data-preset="custom">Custom</button>
+      </div>
+      <div class="fields">
+        <div class="field"><label>Selling price (per order)</label><input id="price" type="number" min="0" step="any" value="249"></div>
+        <div class="field"><label>Currency</label>
+          <select id="currency"><option value="MAD">MAD — Moroccan dirham</option><option value="USD">USD — US dollar</option><option value="EUR">EUR — Euro</option><option value="AED">AED — UAE dirham</option><option value="GBP">GBP — British pound</option></select></div>
+        <div class="field"><label>Product cost (per order)</label><input id="cost" type="number" min="0" step="any" value="70"></div>
+        <div class="field"><label>Packaging cost</label><input id="packaging" type="number" min="0" step="any" value="8"></div>
+        <div class="field"><label>Discount offered (%)</label><input id="discount" type="number" min="0" max="100" step="any" value="0"></div>
+        <div class="field"><label>Orders per month</label><input id="orders" type="number" min="0" step="1" value="300"></div>
+      </div>
+    </div>
+
+    <div class="card mt">
+      <h2>2 · Fees, shipping &amp; COD</h2>
+      <div class="fields">
+        <div class="field"><label>Shopify / platform fee (%)</label><input id="platformFee" type="number" min="0" step="any" value="2"></div>
+        <div class="field"><label>Payment gateway fee (%)</label><input id="gatewayFee" type="number" min="0" step="any" value="0"></div>
+        <div class="field"><label>Payment fixed fee (per order)</label><input id="gatewayFixed" type="number" min="0" step="any" value="0"></div>
+        <div class="field"><label>Shipping you pay (per order)</label><input id="shipping" type="number" min="0" step="any" value="35"></div>
+        <div class="field"><label>Shipping charged to customer</label><input id="shippingCharged" type="number" min="0" step="any" value="0"><div class="hint">0 = free shipping</div></div>
+        <div class="field"><label>COD fee (per delivered order)</label><input id="codFee" type="number" min="0" step="any" value="10"></div>
+        <div class="field"><label>COD / delivery success rate (%)</label><input id="deliveryRate" type="number" min="1" max="100" step="any" value="65"><div class="hint">Delivered ÷ shipped. Refused orders still cost shipping.</div></div>
+        <div class="field"><label>Return rate (%)</label><input id="returnRate" type="number" min="0" max="100" step="any" value="5"></div>
+        <div class="field"><label>Return shipping cost</label><input id="returnShipping" type="number" min="0" step="any" value="35"></div>
+      </div>
+    </div>
+
+    <div class="card mt">
+      <h2>3 · Ads &amp; monthly costs</h2>
+      <div class="fields">
+        <div class="field"><label>Ad cost per order (CPA)</label><input id="cpa" type="number" min="0" step="any" value="45"><div class="hint">Total ad spend ÷ orders placed</div></div>
+        <div class="field"><label>Monthly fixed costs</label><input id="fixedCosts" type="number" min="0" step="any" value="1500"><div class="hint">Shopify plan, apps, tools, salary…</div></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="csvBtn">Download CSV report</button>
+        <button class="btn ghost" id="copyBtn">Copy summary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div>
+    <div class="card">
+      <h2>Your true profit</h2>
+      <div class="kpis">
+        <div class="kpi big"><div class="k">Profit per placed order</div><div class="v" id="kProfit">—</div></div>
+        <div class="kpi"><div class="k">Profit margin</div><div class="v" id="kMargin">—</div></div>
+        <div class="kpi"><div class="k">Monthly profit</div><div class="v" id="kMonthly">—</div></div>
+        <div class="kpi"><div class="k">Break-even ROAS</div><div class="v" id="kRoas">—</div></div>
+        <div class="kpi"><div class="k">Max CPA to break even</div><div class="v" id="kMaxCpa">—</div></div>
+        <div class="kpi"><div class="k">Orders to cover fixed costs</div><div class="v" id="kBreakOrders">—</div></div>
+        <div class="kpi"><div class="k">Revenue / month</div><div class="v" id="kRevenue">—</div></div>
+      </div>
+      <div class="verdict" id="verdict">—</div>
+    </div>
+
+    <div class="card mt">
+      <h2>Where the money goes (per placed order)</h2>
+      <div id="bars"></div>
+      <table class="mt"><tbody id="breakdown"></tbody></table>
+    </div>
+
+    <div class="card mt">
+      <h2>Profit vs ad cost (CPA sensitivity)</h2>
+      <canvas id="chart" width="640" height="300" aria-label="Profit per order at different ad costs"></canvas>
+      <p class="hint">Green = profitable, red = losing money. The crossing point is your maximum CPA.</p>
+    </div>
+
+    <div class="card mt">
+      <h2>Scenarios — delivery rate</h2>
+      <div class="scenarios" id="scenarios"></div>
+      <p class="hint mt">For COD stores, delivery rate is usually the biggest profit lever — bigger than price.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Built by <strong>Issam — ZedKa Automation</strong> · Shopify &amp; AI automation for e-commerce ·
+  <a href="https://issamzedka.github.io/issam-services/" target="_blank" rel="noopener">Portfolio</a> ·
+  <a href="https://github.com/IssamZedKa" target="_blank" rel="noopener">GitHub</a>
+  <br>Estimates only — always confirm with your real invoices and ad account data.
+</footer>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const ids=["price","cost","packaging","discount","orders","platformFee","gatewayFee","gatewayFixed","shipping","shippingCharged","codFee","deliveryRate","returnRate","returnShipping","cpa","fixedCosts"];
+const presets={
+ cod:{price:249,cost:70,packaging:8,discount:0,orders:300,platformFee:2,gatewayFee:0,gatewayFixed:0,shipping:35,shippingCharged:0,codFee:10,deliveryRate:65,returnRate:5,returnShipping:35,cpa:45,fixedCosts:1500,currency:"MAD"},
+ dropship:{price:39.99,cost:11,packaging:1.5,discount:10,orders:500,platformFee:2.9,gatewayFee:2.9,gatewayFixed:0.30,shipping:6,shippingCharged:4.99,codFee:0,deliveryRate:100,returnRate:8,returnShipping:8,cpa:14,fixedCosts:300,currency:"USD"},
+ jewellery:{price:899,cost:420,packaging:25,discount:0,orders:80,platformFee:2,gatewayFee:2.5,gatewayFixed:0,shipping:40,shippingCharged:0,codFee:0,deliveryRate:98,returnRate:3,returnShipping:40,cpa:120,fixedCosts:4000,currency:"AED"}
+};
+function num(id){const v=parseFloat($(id).value);return isFinite(v)?v:0}
+function fmt(v,cur){return (v<0?"−":"")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+cur}
+function calc(o){
+ const price=o.price*(1-o.discount/100);
+ const gross=price+o.shippingCharged;                 // amount customer pays on delivery
+ const d=Math.min(100,Math.max(0,o.deliveryRate))/100; // delivered share
+ const r=Math.min(100,Math.max(0,o.returnRate))/100;   // of delivered
+ const kept=d*(1-r);                                   // orders that stay sold
+ const revenue=gross*kept;
+ const fees=(o.platformFee+o.gatewayFee)/100*gross*kept + o.gatewayFixed*kept;
+ const product=(o.cost+o.packaging)*kept;              // refused/returned stock comes back
+ const shipping=o.shipping;                            // paid on every shipped order
+ const cod=o.codFee*d;
+ const returns=o.returnShipping*d*r;
+ const ads=o.cpa;
+ const totalCosts=product+fees+shipping+cod+returns+ads;
+ const profit=revenue-totalCosts;
+ const margin=revenue>0?profit/revenue*100:0;
+ const profitBeforeAds=profit+ads;
+ const maxCpa=profitBeforeAds;
+ const breakRoas=maxCpa>0?gross/maxCpa:Infinity;
+ const monthly=profit*o.orders-o.fixedCosts;
+ const breakOrders=profit>0?Math.ceil(o.fixedCosts/profit):Infinity;
+ return{price,gross,kept,revenue,fees,product,shipping,cod,returns,ads,totalCosts,profit,margin,maxCpa,breakRoas,monthly,breakOrders};
+}
+function read(){const o={};ids.forEach(i=>o[i]=num(i));o.currency=$("currency").value;return o}
+function render(){
+ const o=read(),c=calc(o),cur=o.currency;
+ $("kProfit").textContent=fmt(c.profit,cur);
+ $("kProfit").className="v "+(c.profit>=0?"pos":"neg");
+ $("kMargin").textContent=c.margin.toFixed(1)+"%";
+ $("kMargin").className="v "+(c.margin>=20?"pos":c.margin>=0?"warn":"neg");
+ $("kMonthly").textContent=fmt(c.monthly,cur);
+ $("kMonthly").className="v "+(c.monthly>=0?"pos":"neg");
+ $("kRoas").textContent=isFinite(c.breakRoas)?c.breakRoas.toFixed(2)+"×":"—";
+ $("kMaxCpa").textContent=fmt(c.maxCpa,cur);
+ $("kMaxCpa").className="v "+(o.cpa<=c.maxCpa?"pos":"neg");
+ $("kBreakOrders").textContent=isFinite(c.breakOrders)?c.breakOrders.toLocaleString()+" / mo":"Never";
+ $("kRevenue").textContent=fmt(c.revenue*o.orders,cur);
+ const v=$("verdict");
+ if(c.profit<=0){v.innerHTML="⚠️ <strong>Losing money on every order.</strong> Raise the price, cut CPA below "+fmt(Math.max(c.maxCpa,0),cur)+", or improve delivery rate before scaling ads.";}
+ else if(c.margin<15){v.innerHTML="🟡 <strong>Thin margin ("+c.margin.toFixed(1)+"%).</strong> Profitable, but one bad ad day wipes it out. Test a higher price or bundle to build a buffer.";}
+ else{v.innerHTML="✅ <strong>Healthy margin ("+c.margin.toFixed(1)+"%).</strong> You can afford CPA up to "+fmt(c.maxCpa,cur)+" and still break even — room to scale carefully.";}
+ const rows=[
+  ["Revenue kept (after refusals & returns)",c.revenue,"#4ade80"],
+  ["Product + packaging",-c.product,"#f59e0b"],
+  ["Platform + payment fees",-c.fees,"#38bdf8"],
+  ["Shipping (all shipped orders)",-c.shipping,"#a78bfa"],
+  ["COD fees",-c.cod,"#f472b6"],
+  ["Return shipping",-c.returns,"#fb7185"],
+  ["Ads (CPA)",-c.ads,"#f87171"]
+ ];
+ const max=Math.max(...rows.map(r=>Math.abs(r[1])),1);
+ $("bars").innerHTML=rows.map(r=>'<div class="bar-row"><span>'+r[0].split(" (")[0]+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(Math.abs(r[1])/max*100).toFixed(1)+'%;background:'+r[2]+'"></div></div><span class="bar-val">'+fmt(r[1],cur)+'</span></div>').join("");
+ $("breakdown").innerHTML=rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+fmt(r[1],cur)+"</td></tr>").join("")
+  +'<tr class="total"><td>Profit per placed order</td><td class="'+(c.profit>=0?"pos":"neg")+'">'+fmt(c.profit,cur)+'</td></tr>'
+  +"<tr><td>Monthly profit ("+o.orders.toLocaleString()+" orders − fixed costs)</td><td>"+fmt(c.monthly,cur)+"</td></tr>";
+ drawChart(o,c);
+ $("scenarios").innerHTML=[["Pessimistic",-15],["Current",0],["Optimistic",+15]].map(s=>{
+   const rate=Math.min(100,Math.max(1,o.deliveryRate+s[1]));
+   const sc=calc({...o,deliveryRate:rate});
+   return '<div class="scen"><h3>'+s[0]+" · "+rate+"% delivered</h3><div class=\"v "+(sc.profit>=0?"pos":"neg")+'">'+fmt(sc.profit,cur)+'</div><p>per order · '+fmt(sc.monthly,cur)+' / month</p></div>';
+ }).join("");
+ return{o,c};
+}
+function drawChart(o,c){
+ const cv=$("chart"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height,pad=44;
+ ctx.clearRect(0,0,W,H);
+ const maxCpaAxis=Math.max(o.cpa*2,c.maxCpa*1.4,10);
+ const pts=[];for(let i=0;i<=40;i++){const cpa=maxCpaAxis*i/40;pts.push([cpa,calc({...o,cpa}).profit])}
+ const ys=pts.map(p=>p[1]),yMax=Math.max(...ys,0),yMin=Math.min(...ys,0),range=(yMax-yMin)||1;
+ const X=v=>pad+(W-pad-14)*v/maxCpaAxis, Y=v=>14+(H-54)*(yMax-v)/range;
+ ctx.strokeStyle="#1d3d2c";ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(pad,Y(0));ctx.lineTo(W-14,Y(0));ctx.stroke();
+ ctx.fillStyle="#9db8a9";ctx.font="12px system-ui";
+ ctx.fillText("0",10,Y(0)+4);
+ ctx.fillText("CPA →",W-60,H-8);
+ ctx.fillText(maxCpaAxis.toFixed(0),W-44,Y(0)+16);
+ for(let i=0;i<pts.length-1;i++){
+   ctx.strokeStyle=pts[i][1]>=0?"#22c55e":"#f87171";ctx.lineWidth=3;ctx.beginPath();
+   ctx.moveTo(X(pts[i][0]),Y(pts[i][1]));ctx.lineTo(X(pts[i+1][0]),Y(pts[i+1][1]));ctx.stroke();
+ }
+ ctx.fillStyle="#d4af37";ctx.beginPath();ctx.arc(X(o.cpa),Y(c.profit),6,0,7);ctx.fill();
+ ctx.fillStyle="#e8f5ee";ctx.font="bold 12px system-ui";
+ ctx.fillText("You: CPA "+o.cpa,Math.min(X(o.cpa)+10,W-110),Math.max(Y(c.profit)-10,16));
+}
+ids.forEach(i=>$(i).addEventListener("input",()=>{document.querySelectorAll(".preset").forEach(b=>b.classList.toggle("active",b.dataset.preset==="custom"));render()}));
+$("currency").addEventListener("change",render);
+document.querySelectorAll(".preset").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".preset").forEach(x=>x.classList.toggle("active",x===b));
+ const p=presets[b.dataset.preset];if(!p)return;
+ ids.forEach(i=>$(i).value=p[i]);$("currency").value=p.currency;render();
+}));
+$("csvBtn").addEventListener("click",()=>{
+ const{o,c}=render(),cur=o.currency;
+ const lines=[["Shopify Profit Calculator report"],["Currency",cur],[""],["Inputs"],...ids.map(i=>[i,o[i]]),[""],
+ ["Results"],["Profit per placed order",c.profit.toFixed(2)],["Margin %",c.margin.toFixed(2)],
+ ["Monthly profit",c.monthly.toFixed(2)],["Break-even ROAS",isFinite(c.breakRoas)?c.breakRoas.toFixed(2):"n/a"],
+ ["Max CPA",c.maxCpa.toFixed(2)],["Orders to cover fixed costs",isFinite(c.breakOrders)?c.breakOrders:"never"],
+ ["Revenue kept per order",c.revenue.toFixed(2)],["Product+packaging",c.product.toFixed(2)],
+ ["Fees",c.fees.toFixed(2)],["Shipping",c.shipping.toFixed(2)],["COD fees",c.cod.toFixed(2)],
+ ["Return shipping",c.returns.toFixed(2)],["Ads CPA",c.ads.toFixed(2)]];
+ const csv=lines.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ a.download="shopify-profit-report.csv";a.click();URL.revokeObjectURL(a.href);
+});
+$("copyBtn").addEventListener("click",async()=>{
+ const{o,c}=render();
+ const txt="Shopify profit check ("+o.currency+"): price "+o.price+", profit/order "+c.profit.toFixed(2)+
+  " ("+c.margin.toFixed(1)+"% margin), monthly "+c.monthly.toFixed(2)+
+  ", break-even ROAS "+(isFinite(c.breakRoas)?c.breakRoas.toFixed(2)+"x":"n/a")+
+  ", max CPA "+c.maxCpa.toFixed(2)+". — ZedKa Automation calculator";
+ try{await navigator.clipboard.writeText(txt);$("copyBtn").textContent="Copied ✓";setTimeout(()=>$("copyBtn").textContent="Copy summary",1600)}catch(e){}
+});
+window.addEventListener("resize",render);
+render();
+</script>
+</body>
+</html>
