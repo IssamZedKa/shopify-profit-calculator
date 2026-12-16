@@ -7,7 +7,7 @@
 <meta name="description" content="Calculate true Shopify profit per order: product cost, Shopify and payment fees, ads, shipping, returns, COD fees and break-even ROAS. Free tool by Issam — ZedKa Automation.">
 <meta property="og:title" content="Shopify Profit Calculator — True Profit per Order">
 <meta property="og:description" content="Fees, ads, shipping, returns and COD included. Know your real profit and break-even ROAS before you scale.">
-<meta property="og:type" content="website"><meta property="og:image" content="https://issamzedka.github.io/shopify-profit-calculator/cover.jpg"><meta name="twitter:image" content="https://issamzedka.github.io/shopify-profit-calculator/cover.jpg">
+<meta property="og:image" content="cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -68,9 +68,28 @@ footer a{color:var(--green2);text-decoration:none}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:540px){.fields{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.scenarios{grid-template-columns:minmax(0,1fr)}.bar-row{grid-template-columns:minmax(0,84px) minmax(0,1fr) minmax(0,64px)}.wrap{padding:14px 12px 44px}.card{padding:16px}}
 </style>
-</head>
+<style>
+/* i18n flag switcher */
+.langbar{display:flex;justify-content:flex-end;flex-wrap:wrap;max-width:100%;margin:0 0 14px}
+.lang{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;gap:2px;border:1px solid #1e4630;border-radius:999px;padding:3px;background:rgba(10,29,19,.92)}
+.lang button{appearance:none;border:0;background:transparent;color:#a9c4b2;font:inherit;font-weight:800;font-size:.9rem;padding:7px 12px;margin:0;white-space:nowrap;border-radius:999px;cursor:pointer;line-height:1.2;width:auto}
+.lang button:hover{color:var(--accent,var(--green,#35d07f))}
+.lang button[aria-pressed="true"]{background:var(--accent,var(--green,#35d07f));color:#04140a}
+.lang button:focus-visible{outline:2px solid #f4c95d;outline-offset:2px}
+[dir="rtl"] body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+[dir="rtl"] .eyebrow,[dir="rtl"] .kpi .k,[dir="rtl"] label{letter-spacing:0}
+th,td{text-align:start}
+td:last-child{text-align:end}
+[dir="rtl"] .match{float:left}
+[dir="rtl"] .tl{padding:0 4px 18px 0}
+[dir="rtl"] .tl:before{left:auto;right:13px}
+[dir="rtl"] ul.reasons{padding-left:0;padding-right:18px}
+[dir="rtl"] input[type="number"],[dir="rtl"] input[type="date"]{direction:ltr;text-align:left}
+[dir="rtl"] .logo,[dir="rtl"] .price,[dir="rtl"] .total,[dir="rtl"] .kpi .v,[dir="rtl"] .stat b{direction:ltr;unicode-bidi:embed}
+@media(max-width:540px){.lang button{padding:6px 8px;font-size:.85rem}.langbar{justify-content:center}}
+</style></head>
 <body>
-<div class="wrap">
+<div class="wrap"><div class="langbar"><div class="lang" role="group" aria-label="Language"><button type="button" data-sitelang="en" aria-pressed="true" aria-label="English" title="English"><span aria-hidden="true">🇬🇧</span> English</button><button type="button" data-sitelang="fr" aria-pressed="false" aria-label="Français" title="Français"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-sitelang="ar" aria-pressed="false" aria-label="العربية" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</button></div></div>
 <header>
   <div class="logo">Issam<span>.</span> ZedKa Automation</div>
   <div class="badge">Shopify &amp; E-commerce Tools</div>
@@ -268,7 +287,7 @@ function drawChart(o,c){
  }
  ctx.fillStyle="#d4af37";ctx.beginPath();ctx.arc(X(o.cpa),Y(c.profit),6,0,7);ctx.fill();
  ctx.fillStyle="#e8f5ee";ctx.font="bold 12px system-ui";
- ctx.fillText("You: CPA "+o.cpa,Math.min(X(o.cpa)+10,W-110),Math.max(Y(c.profit)-10,16));
+ ctx.fillText((document.documentElement.lang==="fr"?"Vous : CPA ":document.documentElement.lang==="ar"?"أنت: CPA ":"You: CPA ")+o.cpa,Math.min(X(o.cpa)+10,W-110),Math.max(Y(c.profit)-10,16));
 }
 ids.forEach(i=>$(i).addEventListener("input",()=>{document.querySelectorAll(".preset").forEach(b=>b.classList.toggle("active",b.dataset.preset==="custom"));render()}));
 $("currency").addEventListener("change",render);
@@ -300,6 +319,144 @@ $("copyBtn").addEventListener("click",async()=>{
 });
 window.addEventListener("resize",render);
 render();
+</script>
+
+<script>
+(function(){
+var I18N={"fr": {"Shopify & E-commerce Tools": "Outils Shopify et e-commerce", "Shopify Profit Calculator:": "Calculateur de profit Shopify :", "know your": "connaissez votre", "true profit": "profit réel", "per order.": "par commande.", "Most stores look profitable until fees, ads, shipping, returns and COD charges are counted. Enter your real numbers — this tool shows profit per order, margin, break-even ROAS and how many orders you need to cover your monthly costs.": "La plupart des boutiques semblent rentables… jusqu'à ce qu'on compte les frais, la publicité, la livraison, les retours et les frais de paiement à la livraison. Saisissez vos chiffres réels : cet outil affiche le profit par commande, la marge, le ROAS d'équilibre et le nombre de commandes nécessaire pour couvrir vos coûts mensuels.", "1 · Product & price": "1 · Produit et prix", "COD store (Morocco)": "Boutique COD (Maroc)", "Dropshipping (US/EU)": "Dropshipping (US/UE)", "Jewellery store": "Bijouterie", "Custom": "Personnalisé", "Selling price (per order)": "Prix de vente (par commande)", "Currency": "Devise", "MAD — Moroccan dirham": "MAD — dirham marocain", "USD — US dollar": "USD — dollar américain", "EUR — Euro": "EUR — euro", "AED — UAE dirham": "AED — dirham des Émirats", "GBP — British pound": "GBP — livre sterling", "Product cost (per order)": "Coût du produit (par commande)", "Packaging cost": "Coût d'emballage", "Discount offered (%)": "Remise offerte (%)", "Orders per month": "Commandes par mois", "2 · Fees, shipping & COD": "2 · Frais, livraison et paiement à la livraison", "Shopify / platform fee (%)": "Frais Shopify / plateforme (%)", "Payment gateway fee (%)": "Frais de passerelle de paiement (%)", "Payment fixed fee (per order)": "Frais fixe de paiement (par commande)", "Shipping you pay (per order)": "Livraison à votre charge (par commande)", "Shipping charged to customer": "Livraison facturée au client", "0 = free shipping": "0 = livraison gratuite", "COD fee (per delivered order)": "Frais COD (par commande livrée)", "COD / delivery success rate (%)": "Taux de réussite des livraisons COD (%)", "Delivered ÷ shipped. Refused orders still cost shipping.": "Livrées ÷ expédiées. Les commandes refusées coûtent quand même la livraison.", "Return rate (%)": "Taux de retour (%)", "Return shipping cost": "Coût de livraison des retours", "3 · Ads & monthly costs": "3 · Publicité et coûts mensuels", "Ad cost per order (CPA)": "Coût publicitaire par commande (CPA)", "Total ad spend ÷ orders placed": "Budget pub total ÷ commandes passées", "Monthly fixed costs": "Coûts fixes mensuels", "Shopify plan, apps, tools, salary…": "Forfait Shopify, applications, outils, salaire…", "Download CSV report": "Télécharger le rapport CSV", "Copy summary": "Copier le résumé", "Copied ✓": "Copié ✓", "Your true profit": "Votre profit réel", "Profit per placed order": "Profit par commande passée", "Profit margin": "Marge bénéficiaire", "Monthly profit": "Profit mensuel", "Break-even ROAS": "ROAS d'équilibre", "Max CPA to break even": "CPA maximal pour être à l'équilibre", "Orders to cover fixed costs": "Commandes pour couvrir les coûts fixes", "Revenue / month": "Chiffre d'affaires / mois", "Where the money goes (per placed order)": "Où part l'argent (par commande passée)", "Profit vs ad cost (CPA sensitivity)": "Profit selon le coût publicitaire (sensibilité au CPA)", "Green = profitable, red = losing money. The crossing point is your maximum CPA.": "Vert = rentable, rouge = à perte. Le point de croisement est votre CPA maximal.", "Scenarios — delivery rate": "Scénarios — taux de livraison", "For COD stores, delivery rate is usually the biggest profit lever — bigger than price.": "Pour les boutiques COD, le taux de livraison est en général le levier de profit le plus puissant — plus encore que le prix.", "Built by": "Créé par", "· Shopify & AI automation for e-commerce ·": "· Shopify et automatisation IA pour l'e-commerce ·", "Portfolio": "Portfolio", "Estimates only — always confirm with your real invoices and ad account data.": "Estimations uniquement — vérifiez toujours avec vos factures réelles et les données de votre compte publicitaire.", "Profit per order at different ad costs": "Profit par commande selon le coût publicitaire", "Losing money on every order.": "Vous perdez de l'argent sur chaque commande.", "Profitable, but one bad ad day wipes it out. Test a higher price or bundle to build a buffer.": "Rentable, mais une seule mauvaise journée de publicité suffit à tout effacer. Testez un prix plus élevé ou un pack pour vous créer une marge de sécurité.", "Revenue kept (after refusals & returns)": "Revenu conservé (après refus et retours)", "Revenue kept": "Revenu conservé", "Product + packaging": "Produit + emballage", "Platform + payment fees": "Frais de plateforme + paiement", "Shipping (all shipped orders)": "Livraison (toutes les commandes expédiées)", "Shipping": "Livraison", "COD fees": "Frais COD", "Return shipping": "Livraison des retours", "Ads (CPA)": "Publicité (CPA)", "Ads": "Publicité", "Pessimistic": "Pessimiste", "Current": "Actuel", "Optimistic": "Optimiste", "Never": "Jamais"}, "ar": {"Shopify & E-commerce Tools": "أدوات Shopify والتجارة الإلكترونية", "Shopify Profit Calculator:": "حاسبة أرباح Shopify:", "know your": "اعرف", "true profit": "ربحك الحقيقي", "per order.": "في كل طلب.", "Most stores look profitable until fees, ads, shipping, returns and COD charges are counted. Enter your real numbers — this tool shows profit per order, margin, break-even ROAS and how many orders you need to cover your monthly costs.": "تبدو معظم المتاجر مربحة… إلى أن تُحسب الرسوم والإعلانات والشحن والمرتجعات ورسوم الدفع عند الاستلام. أدخل أرقامك الحقيقية — تُظهر لك هذه الأداة الربح في كل طلب، وهامش الربح، وROAS التعادل، وعدد الطلبات اللازم لتغطية تكاليفك الشهرية.", "1 · Product & price": "1 · المنتج والسعر", "COD store (Morocco)": "متجر الدفع عند الاستلام (المغرب)", "Dropshipping (US/EU)": "الدروبشيبينغ (أمريكا/أوروبا)", "Jewellery store": "متجر مجوهرات", "Custom": "مخصص", "Selling price (per order)": "سعر البيع (لكل طلب)", "Currency": "العملة", "MAD — Moroccan dirham": "MAD — الدرهم المغربي", "USD — US dollar": "USD — الدولار الأمريكي", "EUR — Euro": "EUR — اليورو", "AED — UAE dirham": "AED — درهم الإمارات", "GBP — British pound": "GBP — الجنيه الإسترليني", "Product cost (per order)": "تكلفة المنتج (لكل طلب)", "Packaging cost": "تكلفة التغليف", "Discount offered (%)": "الخصم الممنوح (%)", "Orders per month": "الطلبات شهرياً", "2 · Fees, shipping & COD": "2 · الرسوم والشحن والدفع عند الاستلام", "Shopify / platform fee (%)": "رسوم Shopify / المنصة (%)", "Payment gateway fee (%)": "رسوم بوابة الدفع (%)", "Payment fixed fee (per order)": "الرسم الثابت للدفع (لكل طلب)", "Shipping you pay (per order)": "الشحن الذي تدفعه (لكل طلب)", "Shipping charged to customer": "الشحن المحسوب على العميل", "0 = free shipping": "0 = شحن مجاني", "COD fee (per delivered order)": "رسوم الدفع عند الاستلام (لكل طلب مُسلَّم)", "COD / delivery success rate (%)": "نسبة نجاح التسليم عند الدفع عند الاستلام (%)", "Delivered ÷ shipped. Refused orders still cost shipping.": "المُسلَّمة ÷ المُرسلة. الطلبات المرفوضة تكلّف الشحن رغم ذلك.", "Return rate (%)": "نسبة المرتجعات (%)", "Return shipping cost": "تكلفة شحن المرتجعات", "3 · Ads & monthly costs": "3 · الإعلانات والتكاليف الشهرية", "Ad cost per order (CPA)": "تكلفة الإعلان لكل طلب (CPA)", "Total ad spend ÷ orders placed": "إجمالي الإنفاق الإعلاني ÷ الطلبات المستلمة", "Monthly fixed costs": "التكاليف الثابتة الشهرية", "Shopify plan, apps, tools, salary…": "اشتراك Shopify، التطبيقات، الأدوات، الراتب…", "Download CSV report": "تنزيل تقرير CSV", "Copy summary": "نسخ الملخص", "Copied ✓": "تم النسخ ✓", "Your true profit": "ربحك الحقيقي", "Profit per placed order": "الربح في كل طلب مستلم", "Profit margin": "هامش الربح", "Monthly profit": "الربح الشهري", "Break-even ROAS": "ROAS التعادل", "Max CPA to break even": "أقصى CPA للوصول إلى التعادل", "Orders to cover fixed costs": "الطلبات اللازمة لتغطية التكاليف الثابتة", "Revenue / month": "الإيرادات / شهرياً", "Where the money goes (per placed order)": "أين تذهب الأموال (في كل طلب مستلم)", "Profit vs ad cost (CPA sensitivity)": "الربح مقابل تكلفة الإعلان (حساسية CPA)", "Green = profitable, red = losing money. The crossing point is your maximum CPA.": "الأخضر = مربح، والأحمر = خسارة. نقطة التقاطع هي أقصى CPA يمكنك تحمله.", "Scenarios — delivery rate": "السيناريوهات — نسبة التسليم", "For COD stores, delivery rate is usually the biggest profit lever — bigger than price.": "بالنسبة لمتاجر الدفع عند الاستلام، نسبة التسليم هي عادة أقوى رافعة للربح — أقوى حتى من السعر.", "Built by": "من إعداد", "· Shopify & AI automation for e-commerce ·": "· Shopify والأنظمة الذكية للتجارة الإلكترونية ·", "Portfolio": "الأعمال", "Estimates only — always confirm with your real invoices and ad account data.": "تقديرات فقط — تحقق دائماً من فواتيرك الحقيقية وبيانات حسابك الإعلاني.", "Profit per order at different ad costs": "الربح في كل طلب عند تكاليف إعلانية مختلفة", "Losing money on every order.": "أنت تخسر المال في كل طلب.", "Profitable, but one bad ad day wipes it out. Test a higher price or bundle to build a buffer.": "مربح، لكن يوماً إعلانياً سيئاً واحداً يكفي لمحو كل شيء. جرّب سعراً أعلى أو عرضاً مجمّعاً لبناء هامش أمان.", "Revenue kept (after refusals & returns)": "الإيراد المحتفظ به (بعد الرفض والمرتجعات)", "Revenue kept": "الإيراد المحتفظ به", "Product + packaging": "المنتج + التغليف", "Platform + payment fees": "رسوم المنصة + الدفع", "Shipping (all shipped orders)": "الشحن (جميع الطلبات المُرسلة)", "Shipping": "الشحن", "COD fees": "رسوم الدفع عند الاستلام", "Return shipping": "شحن المرتجعات", "Ads (CPA)": "الإعلانات (CPA)", "Ads": "الإعلانات", "Pessimistic": "متشائم", "Current": "الحالي", "Optimistic": "متفائل", "Never": "أبداً"}},PATTERNS=[["^Raise the price, cut CPA below (.+), or improve delivery rate before scaling ads\\.$", "Augmentez le prix, ramenez le CPA sous $1, ou améliorez le taux de livraison avant d'augmenter le budget pub.", "ارفع السعر، أو اخفض CPA إلى ما دون $1، أو حسّن نسبة التسليم قبل توسيع الإعلانات."], ["^Thin margin \\(([\\d.]+)%\\)\\.$", "Marge mince ($1 %).", "هامش ضعيف ($1%)."], ["^Healthy margin \\(([\\d.]+)%\\)\\.$", "Marge saine ($1 %).", "هامش صحي ($1%)."], ["^You can afford CPA up to (.+) and still break even — room to scale carefully\\.$", "Vous pouvez supporter un CPA jusqu'à $1 tout en restant à l'équilibre — de quoi grandir prudemment.", "يمكنك تحمّل CPA يصل إلى $1 والبقاء عند نقطة التعادل — مجال للتوسع بحذر."], ["^Monthly profit \\(([\\d,]+) orders − fixed costs\\)$", "Profit mensuel ($1 commandes − coûts fixes)", "الربح الشهري ($1 طلب − التكاليف الثابتة)"], ["^(Pessimistic|Current|Optimistic) · (\\d+)% delivered$", "@1 · $2 % livrées", "@1 · $2% تم تسليمها"], ["^per order · (.+) / month$", "par commande · $1 / mois", "في كل طلب · $1 / شهرياً"], ["^([\\d,]+) / mo$", "$1 / mois", "$1 / شهرياً"]],SUBS=[],META={"en": {"title": "Shopify Profit Calculator — True Profit per Order | ZedKa Automation", "desc": "Calculate true Shopify profit per order: product cost, Shopify and payment fees, ads, shipping, returns, COD fees and break-even ROAS. Free tool by Issam — ZedKa Automation.", "ogTitle": "Shopify Profit Calculator — True Profit per Order", "ogDesc": "Fees, ads, shipping, returns and COD included. Know your real profit and break-even ROAS before you scale.", "langLabel": "Language"}, "fr": {"title": "Calculateur de profit Shopify — Profit réel par commande | ZedKa Automation", "desc": "Calculez votre profit Shopify réel par commande : coût produit, frais Shopify et de paiement, publicité, livraison, retours, frais COD et ROAS d'équilibre. Outil gratuit par Issam — ZedKa Automation.", "ogTitle": "Calculateur de profit Shopify — Profit réel par commande", "ogDesc": "Frais, publicité, livraison, retours et COD inclus. Connaissez votre profit réel et votre ROAS d'équilibre avant de grandir.", "langLabel": "Langue"}, "ar": {"title": "حاسبة أرباح Shopify — الربح الحقيقي في كل طلب | ZedKa Automation", "desc": "احسب ربحك الحقيقي في Shopify لكل طلب: تكلفة المنتج، ورسوم Shopify والدفع، والإعلانات، والشحن، والمرتجعات، ورسوم الدفع عند الاستلام، وROAS التعادل. أداة مجانية من عصام — ZedKa Automation.", "ogTitle": "حاسبة أرباح Shopify — الربح الحقيقي في كل طلب", "ogDesc": "تشمل الرسوم والإعلانات والشحن والمرتجعات والدفع عند الاستلام. اعرف ربحك الحقيقي وROAS التعادل قبل التوسع.", "langLabel": "اللغة"}},EXCLUDE=[],PLACEHOLDERS={};
+var cur='en',origMap=new WeakMap(),setMap=new WeakMap(),attrOrig=new WeakMap(),attrEls=[];
+function dict(l){return I18N[l]||{}}
+function sub(l,s){return dict(l)[s]||s}
+function translate(l,key){
+  if(l==='en')return key;
+  var d=dict(l);
+  if(d[key])return d[key];
+  for(var i=0;i<PATTERNS.length;i++){
+    var p=PATTERNS[i],m=key.match(new RegExp(p[0]));
+    if(m){
+      var tpl=(l==='fr'?p[1]:p[2]);
+      var out=tpl.replace(/([@$])(\d)/g,function(_,kind,n){
+        var v=m[+n]||'';
+        return kind==='@'?sub(l,v):v;
+      });
+      return applySubs(l,out);
+    }
+  }
+  return applySubs(l,key);
+}
+function applySubs(l,s){
+  if(l==='en')return s;
+  var out=s;
+  SUBS.forEach(function(pair){var from=pair[0],to=(l==='fr'?pair[1]:pair[2]);if(to&&out.indexOf(from)>-1)out=out.split(from).join(to);});
+  return out;
+}
+function excluded(el){
+  if(!el)return true;
+  if(el.closest('script,style,.lang'))return true;
+  for(var i=0;i<EXCLUDE.length;i++){if(el.closest(EXCLUDE[i]))return true;}
+  return false;
+}
+function applyNode(n){
+  var p=n.parentElement;
+  if(!p||excluded(p))return;
+  var raw=n.nodeValue;
+  if(!raw||!raw.trim())return;
+  var orig;
+  if(origMap.has(n)&&(raw===origMap.get(n)||raw===setMap.get(n))){orig=origMap.get(n);}
+  else{orig=raw;origMap.set(n,orig);}
+  var key=orig.trim().replace(/\s+/g,' ');
+  var lead=orig.match(/^\s*/)[0],tail=orig.match(/\s*$/)[0];
+  var val=lead+translate(cur,key)+tail;
+  if(n.nodeValue!==val)n.nodeValue=val;
+  setMap.set(n,val);
+}
+function applyAttrs(root){
+  var els=(root&&root.querySelectorAll)?root.querySelectorAll('[placeholder],[aria-label],[alt],[title]'):[];
+  var list=[].slice.call(els);
+  if(root&&root.getAttribute&&(root.getAttribute('placeholder')||root.getAttribute('aria-label')||root.getAttribute('alt')))list.push(root);
+  list.forEach(function(el){
+    if(el.closest&&el.closest('.lang'))return;
+    ['placeholder','aria-label','alt','title'].forEach(function(a){
+      var v=el.getAttribute&&el.getAttribute(a);
+      if(!v||!v.trim())return;
+      var store=attrOrig.get(el);
+      if(!store){store={};attrOrig.set(el,store);attrEls.push(el);}
+      if(!(a in store)||(v!==store[a]&&v!==store[a+'__set']))store[a]=v;
+      var nv=translate(cur,store[a].trim().replace(/\s+/g,' '));
+      el.setAttribute(a,nv);store[a+'__set']=nv;
+    });
+  });
+}
+function applyAll(){
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(applyNode);
+  applyAttrs(document.body);
+  Object.keys(PLACEHOLDERS).forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    var en=PLACEHOLDERS[id];
+    var variants=[en,translate('fr',en),translate('ar',en)];
+    if(variants.indexOf(el.textContent.trim())>-1)el.textContent=translate(cur,en);
+  });
+}
+var observer=new MutationObserver(function(muts){
+  observer.disconnect();
+  muts.forEach(function(m){
+    if(m.type==='characterData')applyNode(m.target);
+    m.addedNodes&&m.addedNodes.forEach(function(n){
+      if(n.nodeType===3)applyNode(n);
+      else if(n.nodeType===1){
+        var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);
+        while(w.nextNode())applyNode(w.currentNode);
+        applyAttrs(n);
+      }
+    });
+  });
+  observe();
+});
+function observe(){observer.observe(document.body,{childList:true,subtree:true,characterData:true});}
+var origTitle=document.title;
+var metaEls={};
+['description','og:title','og:description'].forEach(function(name){
+  var el=document.querySelector('meta[name="'+name+'"],meta[property="'+name+'"]');
+  if(el)metaEls[name]={el:el,orig:el.getAttribute('content')};
+});
+function setLang(l,push){
+  if(['en','fr','ar'].indexOf(l)<0)l='en';
+  cur=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  observer.disconnect();
+  applyAll();
+  if(typeof window.__zedkaRerender==='function'){try{window.__zedkaRerender();}catch(e){}applyAll();}
+  try{window.dispatchEvent(new Event('resize'));}catch(e){}
+  applyAll();
+  var m=META[l];
+  if(m){
+    document.title=m.title||origTitle;
+    if(metaEls['description']&&m.desc)metaEls['description'].el.setAttribute('content',m.desc);
+    if(metaEls['og:title']&&m.ogTitle)metaEls['og:title'].el.setAttribute('content',m.ogTitle);
+    if(metaEls['og:description']&&m.ogDesc)metaEls['og:description'].el.setAttribute('content',m.ogDesc);
+    var sw=document.querySelector('.lang');if(sw&&m.langLabel)sw.setAttribute('aria-label',m.langLabel);
+  }
+  document.querySelectorAll('.lang button[data-sitelang]').forEach(function(b){
+    b.setAttribute('aria-pressed',b.dataset.sitelang===l?'true':'false');
+  });
+  try{localStorage.setItem('zedkaLang',l);}catch(e){}
+  if(push){try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u);}catch(e){}}
+  observe();
+}
+document.querySelectorAll('option').forEach(function(o){
+  if(!o.hasAttribute('value'))o.setAttribute('value',o.textContent.trim());
+});
+document.querySelectorAll('.lang button[data-sitelang]').forEach(function(b){
+  b.addEventListener('click',function(){setLang(b.dataset.sitelang,true);});
+});
+var start='en';
+try{var q=new URLSearchParams(location.search).get('lang');start=q||localStorage.getItem('zedkaLang')||'en';}catch(e){}
+setLang(start,false);
+})();
 </script>
 </body>
 </html>
